@@ -22,6 +22,20 @@ it('can open', function () {
         ->assertSet('isOpen', true);
 });
 
+it('can open with named parameters and custom options', function () {
+    livewire(ConfirmModal::class)
+        ->dispatch(
+            'confirm:show',
+            url: 'restore/url',
+            options: ['text' => 'custom.text', 'confirm' => 'custom.confirm', 'context' => 'success']
+        )
+        ->assertSet('url', 'restore/url')
+        ->assertSet('text', 'custom.text')
+        ->assertSet('confirmButton', 'custom.confirm')
+        ->assertSet('context', 'success')
+        ->assertSet('isOpen', true);
+});
+
 it('can close automatically', function () {
     livewire(ConfirmModal::class)
         ->dispatch('confirm:show', 'delete/url/1', ['context' => 'warning'])

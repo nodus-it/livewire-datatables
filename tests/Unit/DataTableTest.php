@@ -4,6 +4,7 @@ namespace Nodus\Packages\LivewireDatatables\Tests;
 
 use Illuminate\Support\Facades\Lang;
 use Nodus\Packages\LivewireDatatables\Tests\Data\Models\User;
+use Nodus\Packages\LivewireDatatables\Tests\Data\ConfirmUserTable;
 use Nodus\Packages\LivewireDatatables\Tests\Data\UserTable;
 
 use function Pest\Livewire\livewire;
@@ -15,6 +16,14 @@ it('can be rendered', function () {
         ->assertsee('nodus.packages.livewire-datatables::datatable.scopes.no_filter')
         ->set('simpleScope', 'users.scopes.simple.admins')
         ->assertSee('nodus.packages.livewire-datatables::datatable.table.empty');
+});
+
+it('passes url and confirmation options as named event parameters', function () {
+    User::factory()->create();
+    livewire(ConfirmUserTable::class, ['builder' => User::query()])
+        ->assertSeeHtml("\$dispatch('confirm:show', { url: ")
+        ->assertSeeHtml(', options: ')
+        ->assertSeeHtml('custom.text');
 });
 
 it('can filter data by simple scopes', function () {
